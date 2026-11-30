@@ -48,7 +48,8 @@ export async function runTrackingCompletionChecks({ cdp, evaluate, until, fill, 
       assert.ok(await evaluate(`${summary}.parentElement.textContent.toLowerCase().includes('hired labor')`));
       await screenshot(`photo-profit-${name}-${width}.png`);
       await evaluate(`${summary}.focus()`);
-      await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert.equal(await evaluate(`document.activeElement===${summary}`),true);
+      await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
       await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
       assert.equal(await evaluate(`${summary}.parentElement.open`),false);
     }
