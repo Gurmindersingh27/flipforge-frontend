@@ -202,7 +202,7 @@ async function screenshot(name, viewport) {
     assert.ok(await evaluate('innerWidth !== 390 || document.documentElement.scrollWidth <= innerWidth'), `${name}: page must fit the 390px viewport`);
   }
   const size = viewport ?? (await cdp("Page.getLayoutMetrics")).cssContentSize;
-  const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: !viewport, clip: { x: 0, y: 0, width: size.width, height: size.height, scale: 1 } });
+  const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: !viewport, clip: { x: viewport?.x ?? 0, y: viewport?.y ?? 0, width: size.width, height: size.height, scale: 1 } });
   writeFileSync(join(artifacts, name), Buffer.from(data, "base64"));
 }
 
