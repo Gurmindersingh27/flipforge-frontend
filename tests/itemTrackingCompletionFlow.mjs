@@ -108,11 +108,11 @@ export async function runTrackingCompletionChecks({ cdp, evaluate, until, fill, 
   checks.push('Confirmed zero expenses survive a lost save response with the exact request ID/payload retried once and no duplicate revision; missing time does not block cash profit');
   await click('button','Go to first missing amount');
   assert.equal(await evaluate('document.activeElement.id'),'outcome-hours');
-  await fill(field('hours'),'0'); await fill(field('hourly_value'),'20');
-  await click('button','Save tracking'); await until(`${ready} && ${result('profit_after_time')}==='$75.00'`);
+  await fill(field('hours'),'2'); await fill(field('hourly_value'),'20');
+  await click('button','Save tracking'); await until(`${ready} && ${result('profit_after_time')}==='$35.00'`);
   assert.equal(await evaluate(`Array.from(document.querySelectorAll('button')).some(e=>e.textContent==='Complete your profit figures')`),false);
   await evaluate('window.completionLeaving=true');await cdp('Page.reload');
-  await until(`!window.completionLeaving && ${result('cash_profit')}==='$75.00' && ${result('profit_after_time')}==='$75.00'`);
+  await until(`!window.completionLeaving && ${result('cash_profit')}==='$75.00' && ${result('profit_after_time')}==='$35.00'`);
   assert.equal(await evaluate(result('cash_invested')),'$25.00');
   assert.equal(await evaluate(result('days_held')),'Not complete');
   assert.equal(await evaluate(result('days_to_sell')),'Not complete');

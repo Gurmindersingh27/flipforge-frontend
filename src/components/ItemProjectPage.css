@@ -20,6 +20,7 @@
 .project-figures dt { color: var(--flips-muted); font-size: 12px; }
 .project-figures dd { margin: 5px 0 0; font-weight: 600; overflow-wrap: anywhere; font-size: 16px; }
 .project-figures dd.project-help { font-size: 12px; font-weight: 400; }
+.project-figures dd.project-help summary { min-height: 44px; align-content: center; }
 .project-comparison > h3 { margin-top: 28px; }
 .project-lines { margin: 20px 0 28px; }
 .project-line { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 20px; padding: 18px 0; border-bottom: 1px solid var(--flips-line); }

@@ -3,7 +3,26 @@
 
 ---
 
-## Refinement checkpoint — November 18, 2026
+## Current checkpoint — November 30, 2026
+
+**Items only; readiness 80%; Houses parked.** The November 30 R2 master Part I and the owner's continuation clarifications supersede older checkpoints. No new feature or cosmetic PRs until #116, #117 and #118 are merged or deliberately closed.
+
+- Remote refs verified before edits: frontend main `a00050f652729910f22c2bf1c4c291b82bac8b41`; backend main `0469e96fc40f67071d143695f5d767622ca3bb80`. No production merge or deployment performed.
+- Preserve Claude's supplied exact-head approvals: #116 `ccab621be6310b4647c9b30bbb6d060c1daf4f5b` and #117 `51c3f3468fa9d931a52251ce782a63fe8225dcde`. Both remain unchanged. #117 awaits the owner's explicit pre-iPhone release decision or completed baseline; #116 still requires the physical-iPhone baseline.
+- #118 remains a draft targeting `codex/tracking-completion`, not main. Codex owns its browser, 44px target and phone-layout verification. The new regression in CI #143 measured all five comparison disclosures at 19.1875px high at 390px, below 44px. A scoped CSS rule raises their minimum height to 44px. Tracking already had that rule. Tests exercise disclosure pointer/keyboard behavior at 390/1440 and capture comparison-to-tracking guidance. Time checks explicitly enter 2 hours at $20, expecting $75 cash profit and $35 after time in this synthetic fixture.
+- CI also runs on pushes to the existing #118 branch, allowing verification without releasing or changing approved #117. The PR body records final exact-head results; do not treat a pending run as a pass or Codex checks as Claude approval.
+- Release sequence: authorized #117, verify deployment; retain #118 only after verification, retarget to main, green CI and exact-head Claude approval; then integrate #116 with fresh CI/review and the physical-iPhone baseline. A changed release head needs fresh approval. Never merge #118 into #117's approved branch to bypass review.
+- Key renewal remains unconfirmed and does not block free frontend verification. No paid run is authorized without **“Approve one run: Herman Miller chair.”** No provider or production-account calls are part of these synthetic checks.
+
+### Corrected owner physical-iPhone baseline (free; still open)
+
+Reuse **TEST — iPhone smoke — not a real flip** on the owner's signed-in iPhone. Record iOS/browser and date. Before saving an unchanged estimate, note its current saved-estimate count **N**; afterward confirm one TEST project card and **N + 1** saved estimates. Do not assume the starting count is one or create another TEST project.
+
+Track Bought with purchase $20 and explicitly confirmed expenses; then Sold with sale $100, every expense explicitly $0, and **hours 2 / hourly value $20**. Save and confirm $80 cash profit and $40 profit after time, then refresh/reopen and confirm persistence. The zero-expense helper does not populate time or save automatically. Preserve the intended estimate link.
+
+In the free guide, mark a check and use **Add notes to description**, confirming existing description remains. Separately exercise **Copy price evidence** on an existing photo result and record native copy or selectable fallback; if unavailable, leave that step open. These writes and physical-device evidence belong to the owner, not the CI fixture. Record pass/fail and the first failure.
+
+## Previous refinement checkpoint — November 18, 2026
 
 - Follow-up branch `codex/profit-status-clarity` stacks on approved #117 at `51c3f34`; neither #117 nor #116 is merged. Their approved heads are unchanged.
 - Reduce repeated missing-field lists: headline results stay brief; per-figure reasons remain available under “What’s missing?”; tracking keeps the actionable missing-amount list. Use “Not complete” consistently for unavailable calculated figures. No arithmetic, saved data or request behavior changes.
