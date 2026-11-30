@@ -86,7 +86,12 @@ export async function runProjectChecks({ cdp, evaluate, until, fill, click, meas
   await evaluate(`document.querySelectorAll('.item-outcome details').forEach(e=>e.open=true)`);
   await fill(field('materials'),'');await save('sold');
   assert.equal(await evaluate(actual('cash_profit')),'Not complete');
-  assert.ok(await evaluate(`document.querySelector('[data-project-incomplete]').textContent.toLowerCase().includes('materials not recorded')`));
+  assert.ok(await evaluate(`document.querySelector('[data-project-incomplete]').textContent.includes('Complete the missing amounts in tracking')`));
+  const cashMissing = `document.querySelector('[data-project-actual="cash_profit"]').parentElement.querySelector('details')`;
+  assert.equal(await evaluate(cashMissing+'.open'),false);
+  await evaluate(cashMissing+`.querySelector('summary').click()`);
+  assert.equal(await evaluate(cashMissing+'.open'),true);
+  assert.ok(await evaluate(cashMissing+`.innerText.toLowerCase().includes('materials not recorded')`));
   assert.equal(await evaluate(`document.querySelectorAll('.project-explanation,.project-headline').length`),0);
   assert.equal(await evaluate(`document.body.textContent.includes('Most of the gap came from')`),false);
   assert.ok(await evaluate(`document.querySelector('[data-project-line="repairs"]').textContent.includes('Not recorded')`));

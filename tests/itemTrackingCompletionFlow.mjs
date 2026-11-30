@@ -46,6 +46,7 @@ export async function runTrackingCompletionChecks({ cdp, evaluate, until, fill, 
       await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
       assert.equal(await evaluate(`${summary}.parentElement.open`),true);
       assert.ok(await evaluate(`${summary}.parentElement.textContent.toLowerCase().includes('hired labor')`));
+      assert.ok(await measure(`(()=>{const e=${summary};return e.parentElement.querySelector('p').getBoundingClientRect().top-e.getBoundingClientRect().bottom>=8;})()`),'Revealed reasons must clear the focus outline');
       await screenshot(`photo-profit-${name}-${width}.png`);
       await evaluate(`${summary}.focus()`);
       assert.equal(await evaluate(`document.activeElement===${summary}`),true);
