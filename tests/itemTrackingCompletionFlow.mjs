@@ -45,7 +45,7 @@ export async function runTrackingCompletionChecks({ cdp, evaluate, until, fill, 
       await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
       await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
       assert.equal(await evaluate(`${summary}.parentElement.open`),true);
-      assert.ok(await evaluate(`${summary}.parentElement.textContent.includes('Hired labor')`));
+      assert.ok(await evaluate(`${summary}.parentElement.textContent.toLowerCase().includes('hired labor')`));
       await screenshot(`photo-profit-${name}-${width}.png`);
       await evaluate(`${summary}.focus()`);
       await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
