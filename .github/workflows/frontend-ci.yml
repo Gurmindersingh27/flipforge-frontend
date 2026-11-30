@@ -2,7 +2,8 @@ name: Frontend CI
 
 on:
   pull_request:
-    branches: [main]
+    # Verify the existing stacked PR #118 before #117 is released.
+    branches: [main, codex/tracking-completion]
   workflow_dispatch:
 
 permissions:

@@ -27,7 +27,42 @@ export async function runTrackingCompletionChecks({ cdp, evaluate, until, fill, 
   const ready = `Boolean(document.querySelector('.item-outcome fieldset')) && !document.querySelector('.item-outcome fieldset').disabled`;
   const result = key => `document.querySelector('[data-project-actual="${key}"]')?.textContent`;
   await cdp('Page.navigate',{url:`http://127.0.0.1:5173/my-flips/${item.id}`});
+  await until(`${result('cash_profit')}==='Not complete'`);
+  async function checkDisclosures(scope, name) {
+    const selector = `${scope} dd details > summary`;
+    for (const width of [390,1440]) {
+      await cdp('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:1000,deviceScaleFactor:1,mobile:width===390});
+      const targets = await measure(`Array.from(document.querySelectorAll(${JSON.stringify(selector)})).map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,width:r.width,height:r.height,open:e.parentElement.open};})`);
+      console.log('PROFIT_DISCLOSURE_TARGETS', name, width, JSON.stringify(targets));
+      assert.equal(targets.length,5);
+      assert.ok(targets.every(t=>t.text==='What’s missing?' && !t.open));
+      assert.ok(targets.every(t=>t.width>=44 && t.height>=44),`${name}: every disclosure needs a 44px target: ${JSON.stringify(targets)}`);
+      assert.ok(await measure('document.documentElement.scrollWidth<=innerWidth'));
+      const summary = `document.querySelector(${JSON.stringify(selector)})`;
+      await evaluate(`${summary}.scrollIntoView({block:'center'})`);
+      const point = await measure(`(()=>{const e=${summary},r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+      assert.ok(await evaluate(`${summary}.contains(document.elementFromPoint(${point.x},${point.y}))`));
+      await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+      await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
+      assert.equal(await evaluate(`${summary}.parentElement.open`),true);
+      assert.ok(await evaluate(`${summary}.parentElement.textContent.includes('Hired labor')`));
+      await screenshot(`photo-profit-${name}-${width}.png`);
+      await evaluate(`${summary}.focus()`);
+      await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert.equal(await evaluate(`${summary}.parentElement.open`),false);
+    }
+  }
+  await checkDisclosures('.project-comparison','comparison');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await evaluate(`document.querySelector('[data-project-incomplete]').scrollIntoView({block:'center'})`);
+  assert.ok(await evaluate(`document.querySelector('[data-project-incomplete]').textContent.includes('in tracking')`));
+  const viewport = (await cdp('Page.getLayoutMetrics')).cssLayoutViewport;
+  await screenshot('photo-profit-tracking-direction-390.png',{x:viewport.pageX,y:viewport.pageY,width:390,height:844});
+  checks.push('Comparison missing-figure disclosures have 44px targets, reveal reasons by pointer, close by keyboard and fit 390/1440; phone guidance identifies tracking');
   await click('button','Complete your profit figures'); await until(ready);
+  await checkDisclosures('.outcome-saved','tracking');
+  checks.push('Last-saved tracking disclosures retain 44px targets, native pointer/keyboard operation and 390/1440 layouts');
   assert.equal(await evaluate(field('hired_labor')+'.value'),'');
   assert.equal(await evaluate(result('cash_profit')),'Not complete');
   assert.ok(await evaluate(`document.querySelector('.outcome-completion').textContent.includes('Cash profit needs 6 more amounts')`));
